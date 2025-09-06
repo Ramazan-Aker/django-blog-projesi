@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block body %}
+<h3>Makaleler</h3>
+<hr> 
+<form>
+    {% csrf_token %}
+    <input type="text" name="keyword" class="input-sm"  placeholder="Ara..." value="{{ request.GET.q }}">
+    <button type="submit" class="btn btn-primary mt-2">Ara</button>
+</form>
+<hr>
+{% if articles %}
+    {% for article in articles %}
+    <div class="card mb-3">
+        <div class="card-body">
+        <a href="{% url 'article:detail' article.id %}"><h5 class="card-title">{{ article.title }}</h5></a>
+        <h6 class="card-subtitle mb-2 text-muted">Yazar: {{ article.author }} - {{ article.created_at }}</h6>
+        {% if article.article_image %}
+            <figure class="mb-4"><img class="img-fluid rounded" src="{{article.article_image.url}}" alt="..." /></figure>
+                        
+        {% endif %}
+        <p class="card-text">{{ article.content|truncatechars:200|safe }}...</p>
+        <a href="{% url 'article:detail' article.id %}" class="card-link">Devamını Oku</a>
+        </div>
+    </div>
+    {% endfor %}
+
+{% else %}
+<div class="alert alert-danger" role="alert">
+  Herhangi bir makale bulunamadı.
+{% endif %}
+
+{% endblock body %}
